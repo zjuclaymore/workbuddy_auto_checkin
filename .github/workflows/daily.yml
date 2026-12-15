@@ -82,8 +82,8 @@ jobs:
             echo "- 未产出结论文案，请查看上方日志" >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: 发送签到结果邮件
-        if: ${{ !cancelled() }}
+      - name: 发送签到失败邮件
+        if: ${{ !cancelled() && steps.run.outputs.exit_code != '0' }}
         env:
           QQ_SMTP_USER: ${{ secrets.QQ_SMTP_USER }}
           QQ_SMTP_AUTH_CODE: ${{ secrets.QQ_SMTP_AUTH_CODE }}
