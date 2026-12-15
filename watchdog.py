@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """签到巡检（运行在 GitHub Actions 上，不依赖本机开机）。
 
-每天在所有定时任务之后运行一次：
+每天 20:00（北京时间）在 GitHub 上的签到定时任务之后运行一次，检查 WorkBuddy、嘉立创、Haozy 三项：
   1. 逐个检查 GitHub 上的每日签到今天是否真的成功（WorkBuddy 读取运行日志里的结论，其余看运行结论）；
   2. 今天没有成功记录、且当前没有正在运行的，自动补触发一次；
   3. 等待补触发的运行结束后，仍有未成功的才发邮件；全部成功时不发任何邮件。
@@ -41,7 +41,6 @@ TARGETS = [
     {"name": "嘉立创签到", "repo": "zjuclaymore/jlc-signin-actions", "workflow": "signin.yml", "verify": "conclusion",
      "inputs": {"check_only": False}},
     {"name": "Haozy 签到", "repo": "zjuclaymore/haozy-daily-checkin", "workflow": "haozy-checkin.yml", "verify": "conclusion"},
-    {"name": "B 站抽奖日报", "repo": "zjuclaymore/bilibili-lucky-draw", "workflow": "bilibili-digest.yml", "verify": "conclusion"},
 ]
 STATUS_TEXT = {"success": "成功", "running": "运行中", "failed": "失败", "none": "今天没有运行", "unknown": "无法确认", "error": "检查出错"}
 
@@ -195,7 +194,7 @@ def report_problems(states, day, retried):
     if len(problems) < len(states):
         lines.append("其余 %d 项今天正常。" % (len(states) - len(problems)))
     lines.append("")
-    lines.append("说明：本邮件只在有签到未成功时发送。微软积分运行在本机，不在本次巡检范围内。")
+    lines.append("说明：本邮件只在有签到未成功时发送。微软积分运行在本机、B 站日报由本机的统一签到入口负责，均不在本次巡检范围内。")
     try:
         sent = send_mail("签到巡检 · %d 项未成功（%s）" % (len(problems), "、".join(s["name"] for s in problems)), "\n".join(lines))
     except (OSError, smtplib.SMTPException) as error:
