@@ -1,10 +1,10 @@
 name: Check-in watchdog
 
-# 每日签到巡检：北京时间 23:00（UTC 15:00），在所有签到定时任务之后运行。
-# 检查 GitHub 上各签到今天是否成功；未成功的先补触发，仍失败才发邮件；全部成功时不发邮件。
+# 每日签到巡检：北京时间 20:00（UTC 12:00），在 GitHub 上各签到定时任务之后运行。
+# 检查 WorkBuddy、嘉立创、Haozy 三项签到今天是否成功；未成功的先补触发，仍失败才发邮件；全部成功时不发邮件。
 on:
   schedule:
-    - cron: '0 15 * * *'
+    - cron: '0 12 * * *'
   workflow_dispatch:
 
 permissions:
